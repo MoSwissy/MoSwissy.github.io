@@ -3,16 +3,15 @@ const rtl = document.documentElement.dir === 'rtl';
 
 document.querySelectorAll('[data-demo]').forEach((demo) => {
   const tiles = [...demo.querySelectorAll('.tile')];
-  const letters = [...new Set(tiles.map((t) => t.dataset.letter))];
   const button = demo.querySelector('[data-pause]');
-  // Juzoor fills one letter at a time and rests; Tower Pact swaps between its two shots.
-  const steps = tiles.length ? letters.length + 6 : 10;
+  // Juzoor fills one box at a time, as the game does, and rests; Tower Pact swaps between its two shots.
+  const steps = tiles.length ? tiles.length + 6 : 10;
   let paused = still;
   let step = 0;
   const label = () => { button.textContent = paused ? button.dataset.play : button.dataset.stop; };
   const show = (s) => {
     demo.dataset.shot = s >= 5 ? '1' : '0';
-    tiles.forEach((t) => t.classList.toggle('on', letters.indexOf(t.dataset.letter) < s));
+    tiles.forEach((t, i) => t.classList.toggle('on', i < s));
   };
   button.addEventListener('click', () => { paused = !paused; label(); });
   label();

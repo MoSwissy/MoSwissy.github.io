@@ -1,0 +1,40 @@
+/* Juzoor's level 1 on the landing page, in the app's own colours (src/theme/theme.ts). */
+.puzzle { width: min(100%, 430px); padding: 20px 14px 16px; border: 8px solid #05070f; border-radius: 36px; background: #fff; color: #2a2018; box-shadow: 0 40px 90px rgba(0, 0, 0, .35);
+  display: flex; flex-direction: column; gap: 18px; }
+.puzzle .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-inline: 8px; font-size: 16px; line-height: 1.5; }
+.mistakes { display: flex; align-items: center; gap: 2px; color: #a99e92; }
+.mistakes span { color: #6e6056; font-size: 14px; font-weight: 700; margin-inline-end: 4px; }
+.mistakes .made { color: #c0492f; }
+.board { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.puzzle .word { display: flex; gap: 6px; margin: 0; }
+.box { width: 48px; padding: 0; border: 0; background: none; color: inherit; font: inherit; display: flex; flex-direction: column; align-items: center; }
+.box b { width: 48px; height: 54px; display: flex; align-items: center; justify-content: center; border: 2.5px solid #e5e8ea; border-radius: 10px; font: 700 26px/1 'IBM Plex Sans Arabic', sans-serif; }
+.box.given b, .box.full b { background: #eef1f2; border-color: #eef1f2; }
+.box i { min-height: 22px; font: 700 14px/22px 'DM Sans', sans-serif; color: #6e6056; }
+button.box { cursor: pointer; }
+.box.at b { background: #fff3cc; border-color: #ffc107; }
+.box.pop b { animation: pop .65s; }
+.box.no b { animation: no .4s; background: #f7ddd7; border-color: #c0492f; }
+@keyframes pop { 0% { transform: scale(.5); color: #2e9e5b; } 45% { transform: scale(1.12); color: #2e9e5b; } 100% { transform: none; } }
+@keyframes no { 25% { transform: translateX(-5px); } 60% { transform: translateX(5px); } }
+.keys, .under, .won { display: none; }
+.js .keys { display: flex; flex-direction: column; gap: 6px; padding: 12px 8px; margin-inline: -14px; background: #eef1f2; border-radius: 22px 22px 0 0; }
+.keyrow { display: flex; justify-content: center; gap: 5px; }
+.key { flex: 0 0 calc((100% - 50px) / 11); height: 46px; padding: 0; border: 0; border-radius: 8px; background: #fff; color: #2a2018; font: 700 19px/1 'IBM Plex Sans Arabic', sans-serif; cursor: pointer; box-shadow: 0 1px 2px #2a201833; touch-action: manipulation; }
+.key:active { transform: translateY(1px); }
+.key.seen { color: #0e7c7b; }
+.key:disabled { background: #f6f8f8; color: #a99e92; box-shadow: none; cursor: default; }
+.js .under { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-inline: 8px; min-height: 48px; }
+.lost { font-size: 15px; color: #a63a23; }
+.done .keys, .done .under { display: none; }
+.done .won { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 4px 8px 8px; font-size: 16px; line-height: 1.6; }
+.won:focus { outline: none; } /* focus only moves here so a screen reader reads the result */
+.won h3 { font-size: 24px; color: #0a5f5e; }
+@media (max-width: 420px) {
+  .puzzle { padding-inline: 8px; border-width: 6px; border-radius: 28px; }
+  .js .keys { margin-inline: -8px; padding-inline: 5px; }
+  .box, .box b { width: 44px; }
+  .keyrow { gap: 3px; }
+  .key { flex-basis: calc((100% - 30px) / 11); }
+}
+@media (prefers-reduced-motion: reduce) { .box.pop b, .box.no b { animation: none; } }
